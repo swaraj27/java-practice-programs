@@ -19,8 +19,16 @@ public class GroupAnagram {
         for(String str : strs){
             char arr [] = str.toCharArray();
             Arrays.sort(arr);
-            String asc = arr.toString();
+
+            String asc = new String(arr);
             map.computeIfAbsent(asc,k -> new ArrayList<>()).add(str) ;
         }
+
+        List<List<String>> list = new ArrayList<>();
+        for (Map.Entry<String,List<String>> str : map.entrySet()){
+            list.add(str.getValue());
+        }
+
+        list.forEach(System.out::println);
     }
 }

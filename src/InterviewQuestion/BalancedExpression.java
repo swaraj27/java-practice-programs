@@ -24,21 +24,15 @@ public class BalancedExpression {
             if(ch == '[' || ch=='(' || ch=='{'){
                 stack.push(ch);
             }else if(ch == ']' || ch ==')'||ch=='}'){
-
+//                    [()]{}{()()}
                 if(stack.empty()) return false;
-
                 char top = stack.pop();
-                        if((ch == ']') && top !='['
-                        || (ch == ')') && top !='('
-                        || (ch == '}') &&  top != '{'){
+                if((ch == ']') && top !='[' || (ch == ')') && top !='(' || (ch == '}') &&  top != '{'){
                     return false;
                 }
             }
 
         }
-
         return stack.isEmpty();
-
-
     }
 }

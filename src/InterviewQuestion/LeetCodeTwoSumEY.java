@@ -23,7 +23,7 @@ public class LeetCodeTwoSumEY {
         }*/
 
         HashMap<Integer, Integer> findTarget = new HashMap<>();
-
+        //{2,7,11,15}
         for(int i =0; i< nums.length; i++){
 
             int check = target - nums[i];
@@ -32,7 +32,6 @@ public class LeetCodeTwoSumEY {
             if(findTarget.containsKey(check)){
                 System.out.println(findTarget.get(check)+ "," +i);
             }
-
             findTarget.put(nums[i],i);
         }
     }
